@@ -1,5 +1,5 @@
-/* 宝宝巴士 Service Worker */
-const CACHE = 'babybus-v1';
+/* 宝宝巴士 Service Worker · 浙江疫苗版 */
+const CACHE = 'babybus-zj-v1';
 
 const ASSETS = [
   './',
@@ -9,7 +9,6 @@ const ASSETS = [
   './icon-512.png'
 ];
 
-/* 安装：逐个缓存，任一资源缺失也不会导致安装失败 */
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE).then(cache =>
@@ -18,7 +17,6 @@ self.addEventListener('install', event => {
   );
 });
 
-/* 激活：清理旧缓存并接管页面 */
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
@@ -29,7 +27,6 @@ self.addEventListener('activate', event => {
   );
 });
 
-/* 兼容字符串消息和 {type:'SKIP_WAITING'} 两种写法 */
 self.addEventListener('message', event => {
   const d = event.data;
   if (d === 'SKIP_WAITING' || (d && d.type === 'SKIP_WAITING')) {
@@ -37,7 +34,6 @@ self.addEventListener('message', event => {
   }
 });
 
-/* 取数策略：导航请求网络优先、失败回退缓存；其余缓存优先 */
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;

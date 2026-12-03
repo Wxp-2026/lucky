@@ -3,18 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>宝宝巴士</title>
+<title>宝宝巴士 · 浙江疫苗版</title>
 
 <!-- PWA -->
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#FFFBFD">
-<meta name="description" content="0-3岁宝宝喂养、睡眠、成长记录与疫苗提醒">
+<meta name="description" content="0-3岁宝宝喂养、睡眠、成长记录与疫苗提醒（浙江版）">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="宝宝巴士">
 
-<!-- 图标：统一指向 icon-192.png / icon-512.png -->
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
 <link rel="shortcut icon" href="./icon-192.png">
@@ -309,6 +308,11 @@ input,textarea{user-select:text;-webkit-user-select:text;}
 .progress-bar i{display:block;height:100%;border-radius:999px;
   background:linear-gradient(90deg,#FFC2D4,#B9DCF5);transition:width .5s;}
 
+.vac-price{
+  display:inline-block; margin-left:6px; font-size:11px; color:#E08A5B;
+  background:#FFF4EC; border-radius:8px; padding:1px 7px; vertical-align:1px;
+}
+
 /* ---------- 分析卡 ---------- */
 .analysis{
   background:linear-gradient(135deg,#FFF6F9,#F2F9FE);
@@ -372,7 +376,7 @@ input,textarea{user-select:text;-webkit-user-select:text;}
 
 <script>
 /* ==========================================================
-   宝宝巴士 · PWA
+   宝宝巴士 · 浙江疫苗版
    ========================================================== */
 const STORAGE_KEY = 'babybus_v1';
 const APP_VERSION = 1;
@@ -2512,31 +2516,76 @@ function pageRecords(){
 }
 
 /* ==========================================================
-   页面：疫苗
+   页面：疫苗（浙江省标准）
    ========================================================== */
 const VACCINE_PLAN = [
-  {month:0,  name:'乙肝疫苗',          dose:1},
-  {month:0,  name:'卡介苗',            dose:1},
-  {month:1,  name:'乙肝疫苗',          dose:2},
-  {month:2,  name:'脊灰灭活疫苗',      dose:1},
-  {month:3,  name:'脊灰灭活疫苗',      dose:2},
-  {month:3,  name:'百白破疫苗',        dose:1},
-  {month:4,  name:'脊灰疫苗',          dose:3},
-  {month:4,  name:'百白破疫苗',        dose:2},
-  {month:5,  name:'百白破疫苗',        dose:3},
-  {month:6,  name:'乙肝疫苗',          dose:3},
-  {month:6,  name:'A群流脑多糖疫苗',   dose:1},
-  {month:8,  name:'麻腮风疫苗',        dose:1},
-  {month:8,  name:'乙脑减毒活疫苗',    dose:1},
-  {month:9,  name:'A群流脑多糖疫苗',   dose:2},
-  {month:18, name:'麻腮风疫苗',        dose:2},
-  {month:18, name:'百白破疫苗',        dose:4},
-  {month:18, name:'甲肝减毒活疫苗',    dose:1},
-  {month:24, name:'乙脑减毒活疫苗',    dose:2},
-  {month:36, name:'A群C群流脑多糖疫苗', dose:1},
-  {month:48, name:'脊灰疫苗',          dose:4},
-  {month:72, name:'白破疫苗',          dose:1},
-  {month:72, name:'A群C群流脑多糖疫苗', dose:2}
+  /* ===== 国家免疫规划疫苗 · 浙江免费（一类） ===== */
+  {month:0,  name:'乙肝疫苗',                dose:1, type:'free'},
+  {month:0,  name:'卡介苗',                  dose:1, type:'free'},
+  {month:1,  name:'乙肝疫苗',                dose:2, type:'free'},
+  {month:2,  name:'脊灰灭活疫苗',            dose:1, type:'free'},
+  {month:3,  name:'脊灰灭活疫苗',            dose:2, type:'free'},
+  {month:3,  name:'百白破疫苗',              dose:1, type:'free'},
+  {month:4,  name:'脊灰疫苗',                dose:3, type:'free'},
+  {month:4,  name:'百白破疫苗',              dose:2, type:'free'},
+  {month:5,  name:'百白破疫苗',              dose:3, type:'free'},
+  {month:6,  name:'乙肝疫苗',                dose:3, type:'free'},
+  {month:6,  name:'A群流脑多糖疫苗',         dose:1, type:'free'},
+  {month:8,  name:'麻腮风疫苗',              dose:1, type:'free'},
+  {month:8,  name:'乙脑减毒活疫苗',          dose:1, type:'free'},
+  {month:9,  name:'A群流脑多糖疫苗',         dose:2, type:'free'},
+  {month:18, name:'麻腮风疫苗',              dose:2, type:'free'},
+  {month:18, name:'百白破疫苗',              dose:4, type:'free'},
+  {month:18, name:'甲肝灭活疫苗',            dose:1, type:'free'},
+  {month:24, name:'乙脑减毒活疫苗',          dose:2, type:'free'},
+  {month:24, name:'甲肝灭活疫苗',            dose:2, type:'free'},
+  {month:36, name:'A群C群流脑多糖疫苗',      dose:1, type:'free'},
+  {month:48, name:'脊灰疫苗',                dose:4, type:'free'},
+  {month:72, name:'白破疫苗',                dose:1, type:'free'},
+  {month:72, name:'A群C群流脑多糖疫苗',      dose:2, type:'free'},
+  {month:156, name:'双价HPV疫苗（仅女孩）',  dose:1, type:'free'},
+  {month:162, name:'双价HPV疫苗（仅女孩）',  dose:2, type:'free'},
+
+  /* ===== 自费疫苗 · 浙江常见（二类） ===== */
+  {month:2,  name:'五联疫苗',                dose:1, type:'paid', price:661},
+  {month:3,  name:'五联疫苗',                dose:2, type:'paid', price:661},
+  {month:4,  name:'五联疫苗',                dose:3, type:'paid', price:661},
+  {month:18, name:'五联疫苗',                dose:4, type:'paid', price:661},
+
+  {month:2,  name:'13价肺炎疫苗（国产）',    dose:1, type:'paid', price:621},
+  {month:4,  name:'13价肺炎疫苗（国产）',    dose:2, type:'paid', price:621},
+  {month:6,  name:'13价肺炎疫苗（国产）',    dose:3, type:'paid', price:621},
+  {month:12, name:'13价肺炎疫苗（国产）',    dose:4, type:'paid', price:621},
+
+  {month:2,  name:'13价肺炎疫苗（进口）',    dose:1, type:'paid', price:721},
+  {month:4,  name:'13价肺炎疫苗（进口）',    dose:2, type:'paid', price:721},
+  {month:6,  name:'13价肺炎疫苗（进口）',    dose:3, type:'paid', price:721},
+  {month:12, name:'13价肺炎疫苗（进口）',    dose:4, type:'paid', price:721},
+
+  {month:2,  name:'五价轮状病毒疫苗',        dose:1, type:'paid', price:303},
+  {month:3,  name:'五价轮状病毒疫苗',        dose:2, type:'paid', price:303},
+  {month:4,  name:'五价轮状病毒疫苗',        dose:3, type:'paid', price:303},
+
+  {month:2,  name:'Hib疫苗（单苗）',         dose:1, type:'paid', price:128},
+  {month:3,  name:'Hib疫苗（单苗）',         dose:2, type:'paid', price:128},
+  {month:4,  name:'Hib疫苗（单苗）',         dose:3, type:'paid', price:128},
+  {month:18, name:'Hib疫苗（单苗）',         dose:4, type:'paid', price:128},
+
+  {month:5,  name:'ACYW135流脑结合疫苗',     dose:1, type:'paid', price:443},
+  {month:6,  name:'ACYW135流脑结合疫苗',     dose:2, type:'paid', price:443},
+  {month:7,  name:'ACYW135流脑结合疫苗',     dose:3, type:'paid', price:443},
+  {month:12, name:'ACYW135流脑结合疫苗',     dose:4, type:'paid', price:443},
+
+  {month:8,  name:'EV71手足口病疫苗',        dose:1, type:'paid', price:211},
+  {month:9,  name:'EV71手足口病疫苗',        dose:2, type:'paid', price:211},
+
+  {month:15, name:'水痘疫苗',                dose:1, type:'paid', price:169},
+  {month:48, name:'水痘疫苗',                dose:2, type:'paid', price:169},
+
+  {month:6,  name:'流感疫苗（每年）',        dose:1, type:'paid', price:150},
+  {month:12, name:'流感疫苗（每年）',        dose:1, type:'paid', price:150},
+  {month:24, name:'流感疫苗（每年）',        dose:1, type:'paid', price:150},
+  {month:36, name:'流感疫苗（每年）',        dose:1, type:'paid', price:150}
 ];
 
 function vaccineList(){
@@ -2549,47 +2598,74 @@ function vaccineList(){
   });
 }
 
+let vaccineTab = 'free';   // 'free' | 'paid'
+
+function monthLabelOf(m){
+  if(m === 0) return '出生时';
+  if(m < 12) return m + ' 月龄';
+  const y = m / 12;
+  return (Number.isInteger(y) ? y : y.toFixed(1)) + ' 岁';
+}
+
 function pageVaccine(){
-  const list = vaccineList();
-  const doneCount = list.filter(v=> DB.vaccineDone[v.idx]).length;
-  const total = list.length;
+  const all = vaccineList();
+  const freeList = all.filter(v => v.type === 'free');
+  const paidList = all.filter(v => v.type === 'paid');
+  const isPaid = vaccineTab === 'paid';
+  const curList = isPaid ? paidList : freeList;
+  const doneCur = curList.filter(v => DB.vaccineDone[v.idx]).length;
+
+  const paidTotal = paidList.reduce((a,v)=> a + (v.price || 0), 0);
+  const paidDoneCost = paidList
+    .filter(v => DB.vaccineDone[v.idx])
+    .reduce((a,v)=> a + (v.price || 0), 0);
 
   const groups = {};
-  list.forEach(v=>{
-    const k = v.month;
-    if(!groups[k]) groups[k] = [];
-    groups[k].push(v);
-  });
+  curList.forEach(v=>{ (groups[v.month] = groups[v.month] || []).push(v); });
   const keys = Object.keys(groups).map(Number).sort((a,b)=> a-b);
-
-  const monthLabel = m => {
-    if(m === 0) return '出生时';
-    if(m < 12) return m + ' 月龄';
-    return (m/12) + ' 岁';
-  };
 
   const html = `
   <div class="nav-head">
     <h1 style="margin:0 auto;">疫苗</h1>
   </div>
 
-  <div class="card">
-    <div class="card-title"><b>接种进度</b><span class="muted">已完成 ${doneCount}/${total}</span></div>
-    <div class="progress-bar"><i style="width:${doneCount/total*100}%"></i></div>
-    <div class="muted" style="margin-top:10px;font-size:12px;line-height:1.7;">
-      根据国家免疫规划疫苗儿童免疫程序整理，仅供参考，具体以接种门诊安排为准。
-    </div>
+  <div class="seg" id="vacTabs" style="margin-bottom:14px;">
+    <button data-vt="free" class="${!isPaid ? 'on' : ''}">国家免费</button>
+    <button data-vt="paid" class="${isPaid ? 'on' : ''}">自费疫苗</button>
   </div>
 
-  ${keys.map(m=>`
+  <div class="card">
+    <div class="card-title">
+      <b>${isPaid ? '💉 自费疫苗（二类 · 浙江参考）' : '🏥 国家免疫规划（一类 · 浙江）'}</b>
+      <span class="muted">已完成 ${doneCur}/${curList.length}</span>
+    </div>
+    <div class="progress-bar"><i style="width:${curList.length ? doneCur / curList.length * 100 : 0}%"></i></div>
+    ${isPaid
+      ? `<div class="muted" style="margin-top:10px;font-size:12px;line-height:1.7;">
+           自愿自费。以下为浙江常见接种点参考价（含 23 元/剂接种服务费），
+           参考总费用约 <b style="color:#E08A5B;">¥${paidTotal}</b>，
+           已完成部分约 <b style="color:#E08A5B;">¥${paidDoneCost}</b>。<br>
+           厂家、品牌和门诊差异较大，请以当地接种点实际价格为准。
+         </div>`
+      : `<div class="muted" style="margin-top:10px;font-size:12px;line-height:1.7;">
+           浙江省免疫规划疫苗，免费接种。甲肝采用灭活疫苗程序（18 月龄、24 月龄各 1 剂），
+           13 岁女孩免费接种双价 HPV 疫苗。具体以接种门诊安排为准。
+         </div>`
+    }
+  </div>
+
+  ${keys.length ? keys.map(m=>`
     <div class="vac-group">
-      <div class="vac-month">▸ ${monthLabel(m)}</div>
+      <div class="vac-month">▸ ${monthLabelOf(m)}</div>
       ${groups[m].map(v=>{
         const done = !!DB.vaccineDone[v.idx];
         return `
           <div class="vac-item">
             <div class="vac-info">
-              <div class="vac-name">${v.name} <span class="muted" style="font-size:12px;">第${v.dose}剂</span></div>
+              <div class="vac-name">${v.name}
+                <span class="muted" style="font-size:12px;">第${v.dose}剂</span>
+                ${isPaid && v.price ? `<span class="vac-price">参考 ¥${v.price}/剂</span>` : ''}
+              </div>
               <div class="vac-date">${v.planTs ? '计划：' + fmtYMD(v.planTs) : '待设置宝宝生日'}${done ? ' · 已接种' : ''}</div>
             </div>
             <button class="vac-btn ${done ? 'done' : ''}" data-vac="${v.idx}">
@@ -2599,12 +2675,17 @@ function pageVaccine(){
         `;
       }).join('')}
     </div>
-  `).join('')}
+  `).join('') : '<div class="card"><div class="empty"><span class="em">💉</span>暂无疫苗数据</div></div>'}
   `;
 
   return {
     html,
     mount(){
+      document.getElementById('vacTabs').addEventListener('click', e=>{
+        const b = e.target.closest('[data-vt]'); if(!b) return;
+        vaccineTab = b.dataset.vt;
+        renderPage();
+      });
       document.querySelectorAll('[data-vac]').forEach(b=>{
         b.addEventListener('click', ()=>{
           const idx = b.dataset.vac;
@@ -2649,7 +2730,6 @@ function initSW(){
   window.addEventListener('load', ()=>{
     navigator.serviceWorker.register('./sw.js')
       .then(reg=>{
-        // 检测更新
         reg.addEventListener('updatefound', ()=>{
           const nw = reg.installing;
           if(!nw) return;
@@ -2684,7 +2764,6 @@ function showUpdateBar(reg){
   };
 }
 
-/* 检查更新（回到前台时） */
 document.addEventListener('visibilitychange', ()=>{
   if(document.visibilityState === 'visible' && 'serviceWorker' in navigator){
     navigator.serviceWorker.getRegistration().then(reg=>{ if(reg) reg.update(); });
@@ -2699,7 +2778,6 @@ function init(){
   renderPage();
   initSW();
 
-  // 首次使用：引导设置宝宝资料（无生日时）
   if(!DB.baby.birthday){
     setTimeout(()=> openBabyProfile(true), 400);
   }
