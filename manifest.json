@@ -2,16 +2,15 @@
   "name": "宝宝巴士",
   "short_name": "宝宝巴士",
   "description": "0-3岁宝宝喂养、睡眠、成长记录与疫苗提醒",
+  "lang": "zh-CN",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "id": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "background_color": "#FFFBFD",
   "theme_color": "#FFFBFD",
-  "lang": "zh-CN",
-  "dir": "ltr",
   "categories": ["health", "lifestyle", "parenting"],
   "icons": [
     {
@@ -31,20 +30,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "记录喂养",
-      "short_name": "喂养",
-      "url": "./index.html#feed",
-      "description": "快速记录一次喂养"
-    },
-    {
-      "name": "记录睡眠",
-      "short_name": "睡眠",
-      "url": "./index.html#sleep",
-      "description": "快速开始睡眠计时"
     }
   ]
 }
